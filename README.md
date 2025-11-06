@@ -15,17 +15,17 @@ The algorithm used to solve the problem is a classic GA (Genetic Algorithm).
 
 ## GA Components
 
-**Individual Representation:** each individual is a tuple of tour (list of cities) and fitness
+**Individual Representation:** each individual is a tuple of tour (list of integer) and fitness
 
 **Population Initialization:** a hybrid initialization was used, based on percentage (20% greedy and 80% random)
 
 **Fitness Function:** sums the total tour distance (to be minimized)
 
-**Parent Selection:** initially, rank-based selection was used for experimentation, then we preferred to switch to tournament selection mainly because, through some tests, it was understood that it improved the minimum distance of the problems.
+**Parent Selection:** initially, rank-based selection was used for experimentation, then I preferred to switch to tournament selection mainly because, through some tests, it was understood that it improved the minimum distance of the problems.
 
-**Crossover:** Cycle Crossover (CX) was implemented to preserve positions. Two random loci are chosen and the segment between them is copied from the first parent. Finally, the remaining unused values are copied from parent 2.
+**Crossover:** Cycle Crossover (CX) was implemented to preserve positions. Two random loci are chosen and the segment between them is copied from the first parent. Finally, the remaining unused values are copied from second parent.
 
-**Mutation:** inversion and swap mutation were initially implemented but we preferred the implementation of Scramble Mutation for better results. In the latter, simply, a segment of the tour is randomly shuffled.
+**Mutation:** inversion and swap mutation were initially implemented but I preferred the implementation of Scramble Mutation for better results. In the latter, simply, a segment of the tour is randomly shuffled.
 
 **Survival Selection:** Elitism with Steady-State  
 The current population is extended with new offspring, they are sorted by fitness, and finally the best ones are selected.
